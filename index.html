@@ -592,7 +592,7 @@ function art(i,k){var u=k+i;return '<svg viewBox="0 0 640 260" preserveAspectRat
 
 // resumo
 var tp=0,tc=0,tpe=0,to=0;M.forEach(function(m){tp+=m[2];tc+=m[3];tpe+=m[4];to+=m[5]});
-var cg=(tc/tp*100).toFixed(1);
+var cg=(tc/tp*100).toFixed(1).replace(".",",");
 $("hp").textContent=cg+"%";
 $("sum").innerHTML=[["Conclusão geral",cg+"%"],["Concluídas",tc+" de "+tp],["Pendentes",tpe],["Atrasadas",to]].map(function(x){return '<div class="card"><div style="color:var(--mut);font-size:13px">'+x[0]+'</div><div class="n">'+x[1]+'</div></div>'}).join("");
 
